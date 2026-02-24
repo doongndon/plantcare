@@ -1,0 +1,2620 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#182A22">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PlantCare">
+<link rel="manifest" href="manifest.json">
+<title>PlantCare — 스마트 식물 관리</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F8F7;
+    --sidebar: #182A22;
+    --sidebar2: #1D3128;
+    --card: #FFFFFF;
+    --card2: #EEF4EF;
+    --panel: #FBFCFB;
+    --primary: #2D6A4F;
+    --primary2: #40916C;
+    --accent: #52B788;
+    --accent2: #74C69D;
+    --text: #17261D;
+    --text2: #445C4C;
+    --muted: #769284;
+    --border: #D9E8E0;
+    --danger: #C0392B;
+    --warn: #D4880A;
+    --success: #27AE60;
+    --info: #2F80ED;
+    --tag-bg: #E8F5EE;
+    --tag-fg: #2D6A4F;
+    --inp: #F3F7F4;
+    --hover: #EEF5F1;
+    --sel: #DDF1E4;
+    --shadow: #E6EFEA;
+    --badge: #F0F7F3;
+    --sb-nav-hover: #21392E;
+  }
+  [data-theme="dark"] {
+    --bg: #0F1713;
+    --sidebar: #0A110D;
+    --sidebar2: #101A14;
+    --card: #17231D;
+    --card2: #1D2B23;
+    --panel: #141F1A;
+    --primary: #52B788;
+    --primary2: #74C69D;
+    --accent: #95D5B2;
+    --accent2: #B7E4C7;
+    --text: #E6F2EC;
+    --text2: #A2C4B2;
+    --muted: #6E8B7C;
+    --border: #23362B;
+    --danger: #E74C3C;
+    --warn: #F0B429;
+    --success: #2ECC71;
+    --info: #66A6FF;
+    --tag-bg: #173125;
+    --tag-fg: #7DDBAF;
+    --inp: #1B2821;
+    --hover: #213128;
+    --sel: #1E4332;
+    --shadow: #0B120F;
+    --badge: #18261F;
+    --sb-nav-hover: #21392E;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    height: 100%;
+    height: -webkit-fill-available;
+  }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    height: 100vh;
+    height: 100dvh;
+    min-height: -webkit-fill-available;
+    overflow: hidden;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: var(--sidebar);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    transition: background 0.3s;
+  }
+
+  .sb-logo { padding: 24px 22px 16px; }
+  .sb-logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--accent2);
+    letter-spacing: 0.5px;
+  }
+  .sb-logo p { font-size: 12px; color: #7DAE95; margin-top: 3px; padding-left: 2px; }
+  .sb-divider { height: 1px; background: #274136; margin: 0 18px 8px; }
+
+  .sb-summary {
+    background: var(--sidebar2);
+    margin: 4px 14px 10px;
+    padding: 12px 14px;
+    border-radius: 6px;
+  }
+  .sb-summary .label { font-size: 11px; font-weight: 700; color: #92CBB1; letter-spacing: 1px; text-transform: uppercase; }
+  .sb-sum1 { font-size: 12px; color: #D7EFE2; margin-top: 6px; }
+  .sb-sum2 { font-size: 12px; color: #A8C9B8; margin-top: 2px; }
+
+  .sb-nav { padding: 8px 8px; flex: 1; }
+  .sb-nav button {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: #7EA893;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    cursor: pointer;
+    border-radius: 10px;
+    margin-bottom: 4px;
+    transition: background 0.15s, color 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+  .sb-nav button:hover, .sb-nav button.active {
+    background: var(--sb-nav-hover);
+    color: var(--accent2);
+  }
+  .sb-nav button svg {
+    flex-shrink: 0;
+    transition: stroke 0.15s;
+  }
+  .sb-nav button:hover svg, .sb-nav button.active svg {
+    stroke: var(--accent2);
+  }
+  .nav-label { line-height: 1; }
+
+  .sb-bottom { padding: 12px 14px; }
+  .sb-notifs { margin-bottom: 10px; }
+  .sb-notif-item {
+    background: #163324;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    animation: slideIn 0.3s ease;
+  }
+  .sb-notif-item .notif-title { color: #74C69D; font-weight: 700; margin-bottom: 4px; }
+  .sb-notif-item .notif-msg { color: #B9DBC9; }
+  .sb-notif-item button {
+    background: none; border: none; color: #7EA893; font-size: 11px;
+    cursor: pointer; margin-top: 6px; padding: 2px 6px; float: right;
+  }
+  .theme-row {
+    background: var(--sidebar2);
+    border-radius: 6px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .theme-row span { font-size: 11px; font-weight: 700; color: #92CBB1; text-transform: uppercase; letter-spacing: 1px; }
+  .theme-row button {
+    background: #274136;
+    color: #CDEBDD;
+    border: none;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .theme-row button:hover { background: #2D4A3D; }
+
+  /* ── MAIN ── */
+  #main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg);
+    transition: background 0.3s;
+  }
+
+  #topbar {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+  }
+  #topbar h2 { font-size: 22px; font-weight: 700; color: var(--text); }
+
+  #search-wrap {
+    display: flex;
+    align-items: center;
+    background: var(--inp);
+    padding: 6px 12px;
+    border-radius: 8px;
+    gap: 6px;
+  }
+  #search-wrap input {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    width: 200px;
+  }
+  #search-wrap span { color: var(--muted); }
+
+  #content {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    padding: 0 24px 18px;
+  }
+
+  /* ── PAGES ── */
+  .page {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    overflow-y: auto;
+    display: none;
+    padding: 0 0 20px;
+  }
+  .page.active { display: block; }
+  .page-enter {
+    animation: pageIn 0.25s cubic-bezier(0.4,0,0.2,1);
+  }
+  @keyframes pageIn {
+    from { transform: translateX(60px); opacity: 0; }
+    to   { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes slideIn {
+    from { transform: translateY(-8px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+
+  /* ── CARDS ── */
+  .card-outer {
+    background: var(--shadow);
+    border-radius: 12px;
+    padding: 1px;
+    margin-bottom: 14px;
+  }
+  .card-inner {
+    background: var(--card);
+    border-radius: 11px;
+    overflow: hidden;
+    transition: background 0.15s;
+  }
+  .card-head {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-head h3 { font-size: 14px; font-weight: 700; color: var(--text); }
+  .card-body { padding: 12px 14px; }
+
+  /* ── PLANT LIST ── */
+  .list-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 8px;
+  }
+  .badge {
+    background: var(--badge);
+    color: var(--tag-fg);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 5px;
+  }
+  .badge.muted { color: var(--muted); }
+  .divider { height: 1px; background: var(--border); margin: 6px 0 12px; }
+  .plant-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .plant-card {
+    background: var(--shadow);
+    border-radius: 12px;
+    padding: 1px;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .plant-card:hover { transform: translateY(-2px); }
+  .plant-card-inner {
+    background: var(--card);
+    border-radius: 11px;
+    overflow: hidden;
+    transition: background 0.15s;
+  }
+  .plant-card:hover .plant-card-inner { background: var(--hover); }
+  .plant-card-bar { height: 4px; }
+  .plant-card-body { padding: 14px 16px; }
+  .plant-card-row1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+  }
+  .plant-card-row1 h4 { font-size: 15px; font-weight: 700; color: var(--text); }
+  .status-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: white;
+  }
+  .plant-species { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .plant-divider { height: 1px; background: var(--border); margin-bottom: 10px; }
+  .plant-stats {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .stat-box { flex: 1; text-align: center; }
+  .stat-val { font-size: 13px; font-weight: 700; color: var(--primary); }
+  .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 1px; }
+  .stat-divider { width: 1px; height: 28px; background: var(--border); }
+  .plant-btns { display: flex; justify-content: space-between; margin-top: 12px; gap: 8px; }
+
+  /* ── BUTTONS ── */
+  .btn {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: filter 0.15s, transform 0.1s;
+    font-size: 13px;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--primary); color: white; padding: 8px 14px; }
+  .btn-soft { background: var(--card2); color: var(--text2); padding: 8px 14px; }
+  .btn-danger { background: var(--card2); color: var(--danger); padding: 8px 14px; }
+  .btn-tag { background: var(--tag-bg); color: var(--primary); padding: 6px 12px; }
+  .btn-full { width: 100%; padding: 14px; font-size: 14px; }
+  .btn-lg { padding: 12px 24px; }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 0;
+  }
+  .empty-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+  }
+  .empty-card h3 { font-size: 18px; color: var(--text); margin-bottom: 8px; }
+  .empty-card p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+
+  /* ── DETAIL PAGE ── */
+  .detail-cols {
+    display: grid;
+    grid-template-columns: 11fr 10fr;
+    gap: 20px;
+  }
+  .field-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; margin-top: 8px; }
+  .inp {
+    width: 100%;
+    background: var(--inp);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: box-shadow 0.15s;
+  }
+  .inp:focus { box-shadow: 0 0 0 2px var(--accent); }
+  textarea.inp { resize: vertical; min-height: 80px; }
+  select.inp { cursor: pointer; }
+
+  .chip-grid { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+  .chip {
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--card2);
+    color: var(--text2);
+    border: 1.5px solid transparent;
+    transition: all 0.12s;
+    user-select: none;
+  }
+  .chip.selected {
+    background: var(--sel);
+    color: var(--primary);
+    border-color: var(--accent);
+  }
+
+  .color-grid { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+  .color-chip {
+    display: flex; align-items: center; gap: 5px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+    background: var(--card2);
+    color: var(--text2);
+    border: 1.5px solid transparent;
+    transition: all 0.12s;
+  }
+  .color-chip.selected { background: var(--sel); border-color: var(--accent); color: var(--primary); }
+  .color-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  .type-grid { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+  .type-chip {
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    background: var(--card2);
+    color: var(--text2);
+    border: 1.5px solid transparent;
+    transition: all 0.12s;
+  }
+  .type-chip.selected { background: var(--sel); border-color: var(--accent); color: var(--primary); }
+
+  /* ── RESULT PANEL ── */
+  .result-panel { background: var(--card); border-radius: 12px; overflow: hidden; }
+  .result-head {
+    background: var(--primary);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .result-head span:first-child { color: white; font-weight: 700; font-size: 14px; }
+  .result-head span:last-child { color: #D4F2E3; font-size: 11px; }
+  .result-item {
+    padding: 12px 14px;
+    display: flex;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .result-bar { width: 4px; border-radius: 2px; flex-shrink: 0; }
+  .result-content { flex: 1; }
+  .result-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    margin-bottom: 6px;
+  }
+  .result-text { font-size: 13px; color: var(--text); line-height: 1.6; }
+  .result-footer { padding: 14px; }
+  .next-water-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .next-water-val { font-size: 36px; font-weight: 700; color: var(--primary); margin-bottom: 8px; font-family: 'Playfair Display', serif; }
+  .notif-sched {
+    background: var(--card2);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text2);
+  }
+  .notif-sched .sched-badge {
+    background: var(--success);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .empty-result {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 30px 24px;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .empty-result h3 { font-size: 17px; color: var(--text); margin-bottom: 8px; }
+  .empty-result p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .empty-result-info {
+    background: var(--card2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 12px;
+    color: var(--text2);
+    margin-top: 20px;
+  }
+
+  .loading-panel {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .loading-panel h3 { font-size: 18px; color: var(--primary); margin-bottom: 10px; }
+  .loading-panel p { color: var(--text2); font-size: 13px; }
+  .loading-panel .sub { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  .spinner {
+    width: 40px; height: 40px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 16px auto;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── SETTINGS ── */
+  .settings-center { max-width: 700px; margin: 0 auto; padding: 8px 0; }
+  .info-row { display: flex; padding: 4px 0; font-size: 13px; }
+  .info-row .lbl { width: 100px; color: var(--muted); flex-shrink: 0; }
+  .info-row .val { color: var(--text2); }
+
+  .radio-row { display: flex; gap: 24px; margin: 4px 0 8px; }
+  label.radio-opt { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text2); cursor: pointer; }
+  label.radio-opt input { accent-color: var(--accent); }
+
+  .checkbox-label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text); cursor: pointer; }
+  .checkbox-label input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+  /* ── SCROLLBAR ── */
+  .page::-webkit-scrollbar { width: 5px; }
+  .page::-webkit-scrollbar-track { background: transparent; }
+  .page::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+  /* ════════════════════════════════
+     MOBILE / PWA 스타일
+  ════════════════════════════════ */
+  @media (max-width: 768px) {
+
+    /* ── 전체 레이아웃 ── */
+    html {
+      height: 100%;
+      height: -webkit-fill-available;
+    }
+    body {
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      min-height: -webkit-fill-available;
+      overflow: hidden;
+      position: fixed; /* iOS 바운스 방지 */
+      top: 0; left: 0; right: 0; bottom: 0;
+    }
+
+    /* 사이드바 숨김 */
+    #sidebar { display: none; }
+
+    /* ── 메인 ── */
+    #main {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    /* ── 상단바 ── */
+    #topbar {
+      flex-shrink: 0;
+      padding: 10px 14px;
+      padding-top: max(10px, env(safe-area-inset-top));
+      border-bottom: 1px solid var(--border);
+    }
+    #topbar h2 { font-size: 17px; }
+    #search-wrap input { width: 120px; font-size: 13px; }
+
+    /* ── 콘텐츠 ── */
+    #content {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+      padding: 0 12px;
+    }
+
+    /* ── 페이지: 탭바+safe area 패딩 ── */
+    .page {
+      padding-top: 10px;
+      padding-bottom: calc(64px + env(safe-area-inset-bottom) + 8px);
+    }
+
+    /* ── 그리드 ── */
+    .plant-grid  { grid-template-columns: 1fr; gap: 10px; }
+    .detail-cols { grid-template-columns: 1fr; gap: 12px; }
+    .cal-layout  { grid-template-columns: 1fr; gap: 12px; }
+
+    /* ── 캘린더 ── */
+    .cal-layout  { grid-template-columns: 1fr; gap: 10px; }
+
+    /* 캘린더 그리드 패딩 축소 */
+    .cal-grid    { padding: 2px 6px 8px; gap: 2px; }
+    .cal-weekdays { padding: 6px 6px 2px; }
+    .cal-weekdays div { font-size: 10px; }
+
+    /* 셀: aspect-ratio 제거하고 고정 높이로 */
+    .cal-cell    { aspect-ratio: unset; min-height: 38px; height: 38px; border-radius: 6px; gap: 2px; }
+    .cal-day-num { font-size: 11px; }
+    .cal-dots span { width: 4px; height: 4px; }
+    .cal-dots { max-width: 24px; gap: 1px; }
+
+    /* 헤더 */
+    .cal-header  { padding: 10px 12px 8px; }
+    .cal-month-label { font-size: 14px; }
+
+    /* 범례 */
+    .cal-legend  { padding: 6px 10px; gap: 8px 14px; }
+    .cal-legend-item { font-size: 11px; }
+
+    /* day 패널 */
+    .cal-plant-name { font-size: 12px; }
+    .cal-plant-sub  { font-size: 10px; }
+    .cal-plant-badge { font-size: 10px; padding: 2px 6px; }
+    .cal-plant-row  { padding: 8px 12px; }
+
+    /* 14일 일정 */
+    .upcoming-date-col .u-day { font-size: 16px; }
+    .upcoming-name { font-size: 12px; }
+    .upcoming-sub  { font-size: 10px; }
+
+    /* ── 카드 ── */
+    .plant-card-body { padding: 11px 12px; }
+    .card-body       { padding: 10px 12px; }
+    .card-head h3    { font-size: 13px; }
+
+    /* ── 폼 ── */
+    .field-label { font-size: 11px; }
+    .inp         { font-size: 14px; padding: 9px 11px; }
+    textarea.inp { min-height: 60px; }
+
+    /* ── 버튼 (터치 최소 44px) ── */
+    .btn    { min-height: 44px; }
+    .btn-lg { min-height: 48px; }
+
+    /* ── 기타 ── */
+    .settings-center { padding: 6px 0; }
+    .modal           { padding: 20px 16px; width: 92%; }
+    .tip             { display: none; }
+    .result-text     { font-size: 13px; }
+  }
+
+  /* ── 하단 탭바 ── */
+  #tab-bar {
+    display: none; /* 모바일에서만 표시 */
+  }
+  @media (max-width: 768px) {
+    #tab-bar {
+      display: flex;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(64px + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--sidebar);
+      border-top: 1px solid #274136;
+      z-index: 200;
+      align-items: stretch;
+    }
+    .tab-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: #7EA893;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.15s;
+      padding: 8px 4px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab-item svg { transition: stroke 0.15s; }
+    .tab-item.active { color: var(--accent2); }
+    .tab-item.active svg { stroke: var(--accent2); }
+    .tab-item:active { background: rgba(255,255,255,0.05); }
+  }
+
+  /* 모바일에서 상단 요약 배너 */
+  #mobile-summary {
+    display: none;
+  }
+  @media (max-width: 768px) {
+    #mobile-summary {
+      display: flex;
+      gap: 8px;
+      padding: 10px 0 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    #mobile-summary::-webkit-scrollbar { display: none; }
+    .m-badge {
+      background: var(--badge);
+      color: var(--tag-fg);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .m-badge.warn { background: #FEF3E2; color: var(--warn); }
+    .m-badge.muted { background: var(--badge); color: var(--muted); }
+  }
+
+  /* ── MODAL OVERLAY ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.15s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 28px 32px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .modal h3 { font-size: 18px; color: var(--text); margin-bottom: 10px; }
+  .modal p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+  .modal-btns { display: flex; gap: 10px; justify-content: center; }
+
+  .tip { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+  /* ── CALENDAR ── */
+  .cal-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .cal-left {}
+  .cal-right {}
+
+  .cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cal-month-label {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+  }
+  .cal-nav-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted);
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+    display: flex; align-items: center;
+  }
+  .cal-nav-btn:hover { background: var(--hover); color: var(--text); }
+
+  .cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 8px 12px 4px;
+    gap: 2px;
+  }
+  .cal-weekdays div {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    padding: 4px 0;
+  }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 4px 12px 12px;
+    gap: 3px;
+  }
+  .cal-cell {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.12s;
+    min-height: 42px;
+    gap: 3px;
+  }
+  .cal-cell:hover { background: var(--hover); }
+  .cal-cell.other-month .cal-day-num { color: var(--border); }
+  .cal-cell.today { background: var(--sel); }
+  .cal-cell.today .cal-day-num { color: var(--primary); font-weight: 700; }
+  .cal-cell.selected { background: var(--primary) !important; }
+  .cal-cell.selected .cal-day-num { color: white !important; font-weight: 700; }
+  .cal-cell.selected .cal-dots span { opacity: 0.8; }
+
+  .cal-day-num {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1;
+  }
+  .cal-dots {
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 32px;
+  }
+  .cal-dots span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .cal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    padding: 10px 14px;
+    margin-top: 10px;
+  }
+  .cal-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .cal-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .today-dot {
+    background: var(--sel);
+    border: 2px solid var(--primary);
+    width: 10px; height: 10px;
+  }
+
+  /* Day panel */
+  .cal-day-panel {
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .cal-day-empty {
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .cal-day-head {
+    background: var(--primary);
+    color: white;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cal-day-head .day-sub { font-size: 12px; opacity: 0.8; font-weight: 400; }
+  .cal-day-list { padding: 8px 0; }
+  .cal-plant-row {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.12s;
+    cursor: pointer;
+  }
+  .cal-plant-row:last-child { border-bottom: none; }
+  .cal-plant-row:hover { background: var(--hover); }
+  .cal-plant-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .cal-plant-info { flex: 1; }
+  .cal-plant-name { font-size: 13px; font-weight: 700; color: var(--text); }
+  .cal-plant-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .cal-plant-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: white;
+  }
+  .cal-empty-day {
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* Upcoming */
+  .upcoming-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .upcoming-item:last-child { border-bottom: none; }
+  .upcoming-date-col {
+    min-width: 54px;
+    text-align: center;
+  }
+  .upcoming-date-col .u-month { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+  .upcoming-date-col .u-day { font-size: 20px; font-weight: 700; color: var(--primary); font-family: 'Playfair Display', serif; line-height: 1.1; }
+  .upcoming-date-col .u-dow { font-size: 10px; color: var(--muted); }
+  .upcoming-vline { width: 2px; height: 40px; border-radius: 1px; flex-shrink: 0; }
+  .upcoming-info { flex: 1; }
+  .upcoming-name { font-size: 13px; font-weight: 700; color: var(--text); }
+  .upcoming-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .upcoming-empty { text-align:center; color: var(--muted); font-size: 13px; padding: 16px 0; }
+
+  .action-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .detail-title-lbl { font-size: 16px; font-weight: 700; color: var(--text); }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <div class="sb-logo">
+    <h1>PlantCare</h1>
+    <p>스마트 식물 관리</p>
+  </div>
+  <div class="sb-divider"></div>
+
+  <div class="sb-summary">
+    <div class="label">요약</div>
+    <div class="sb-sum1" id="sb-sum1">총 0그루 · 곧 급수 0그루</div>
+    <div class="sb-sum2" id="sb-sum2">미분석 0그루</div>
+  </div>
+
+  <nav class="sb-nav">
+    <button onclick="navTo('plants')" id="nav-plants" class="active">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7EA893" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+      <span class="nav-label">내 식물</span>
+    </button>
+    <button onclick="navTo('add')" id="nav-add">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7EA893" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+      </svg>
+      <span class="nav-label">새 식물 등록</span>
+    </button>
+    <button onclick="navTo('calendar')" id="nav-calendar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7EA893" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+      <span class="nav-label">급수 캘린더</span>
+    </button>
+    <button onclick="navTo('settings')" id="nav-settings">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7EA893" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+      <span class="nav-label">설정</span>
+    </button>
+  </nav>
+
+  <div class="sb-bottom">
+    <div class="sb-notifs" id="sb-notifs"></div>
+    <div class="theme-row">
+      <span>테마</span>
+      <button onclick="toggleTheme()" id="theme-btn">다크</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div id="topbar">
+    <h2 id="page-title">내 식물</h2>
+    <div id="topbar-right">
+      <div id="search-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-inp" placeholder="식물 검색..." oninput="renderList()">
+      </div>
+    </div>
+  </div>
+
+  <div id="content">
+
+    <!-- PAGE: PLANTS -->
+    <div class="page active" id="page-plants">
+      <!-- 모바일 요약 배너 -->
+      <div id="mobile-summary">
+        <span class="m-badge" id="m-total">총 0그루</span>
+        <span class="m-badge warn" id="m-due">곧 급수 0그루</span>
+        <span class="m-badge muted" id="m-unanalyzed">미분석 0그루</span>
+      </div>
+      <div class="list-header">
+        <span class="badge" id="cnt-badge">총 0그루</span>
+        <span class="badge muted" id="due-badge">24시간 내 급수 예정 0그루</span>
+      </div>
+      <div class="divider"></div>
+      <div id="plant-grid" class="plant-grid"></div>
+    </div>
+
+    <!-- PAGE: DETAIL -->
+    <div class="page" id="page-detail">
+      <div class="action-bar">
+        <button class="btn btn-tag" onclick="navTo('plants')">← 목록으로</button>
+        <span class="detail-title-lbl" id="detail-title-lbl"></span>
+      </div>
+      <div class="detail-cols">
+        <!-- LEFT -->
+        <div>
+          <div class="card-outer">
+            <div class="card-inner">
+              <div class="card-head">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <h3 id="d-name" style="font-size:17px"></h3>
+                  <span id="d-type" class="badge"></span>
+                </div>
+                <div id="d-species" style="font-size:12px;color:var(--muted);margin-top:4px"></div>
+              </div>
+              <div class="card-body"></div>
+            </div>
+          </div>
+
+          <div class="card-outer">
+            <div class="card-inner">
+              <div class="card-head"><h3>상태 입력</h3></div>
+              <div class="card-body">
+                <div class="field-label">급수량 (ml)</div>
+                <input class="inp" id="d-water" type="number" min="0" placeholder="예: 200">
+
+                <div class="field-label">마지막 급수 (시간 전)</div>
+                <input class="inp" id="d-hours" type="number" min="0" placeholder="예: 24">
+
+                <div class="field-label">잎 상태 (복수 선택)</div>
+                <div class="chip-grid" id="leaf-cond-chips"></div>
+
+                <div class="field-label">잎 색깔</div>
+                <div class="color-grid" id="leaf-color-chips"></div>
+
+                <div class="field-label">일조량</div>
+                <select class="inp" id="d-sun">
+                  <option>직사광선</option><option selected>밝은 간접광</option><option>약한 간접광</option><option>반음지</option><option>그늘</option>
+                </select>
+
+                <div class="field-label">흙 상태</div>
+                <select class="inp" id="d-soil">
+                  <option>완전 건조</option><option selected>건조</option><option>약간 촉촉</option><option>촉촉</option><option>과습</option>
+                </select>
+
+                <div class="field-label">메모</div>
+                <textarea class="inp" id="d-memo" placeholder="추가 메모를 입력하세요..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-full" id="analyze-btn" onclick="runAnalyze()">AI 분석 실행 — Gemma 3 27B</button>
+          <p class="tip" style="margin-top:8px">팁: 급수량/마지막 급수 시간을 입력할수록 더 안정적인 추천이 나옵니다.</p>
+        </div>
+
+        <!-- RIGHT -->
+        <div id="result-pane">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: ADD -->
+    <div class="page" id="page-add">
+      <div style="max-width:600px;margin:0 auto">
+        <div class="card-outer">
+          <div class="card-inner">
+            <div class="card-head"><h3>식물 정보</h3></div>
+            <div class="card-body">
+
+              <div class="field-label">식물 이름 *</div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input class="inp" id="a-name" type="text" placeholder="예: 몬스테라, 스투키, 스파티필름..." style="flex:1" oninput="onNameInput()">
+                <button class="btn btn-primary" id="ai-fill-btn" onclick="aiFillPlantInfo()" style="padding:10px 14px;white-space:nowrap;display:flex;align-items:center;gap:6px;flex-shrink:0">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  AI 자동 입력
+                </button>
+              </div>
+
+              <!-- AI 결과 미리보기 카드 -->
+              <div id="ai-fill-preview" style="display:none;margin-top:10px;background:var(--card2);border-radius:10px;border:1.5px solid var(--accent);padding:14px 16px">
+                <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span style="font-size:12px;font-weight:700;color:var(--accent)">AI가 식물 정보를 인식했어요</span>
+                </div>
+                <div id="ai-fill-rows" style="display:flex;flex-direction:column;gap:6px;font-size:13px"></div>
+                <div style="display:flex;gap:8px;margin-top:12px">
+                  <button class="btn btn-primary" onclick="applyAiFill()" style="padding:8px 16px;font-size:12px">적용하기</button>
+                  <button class="btn btn-soft" onclick="dismissAiFill()" style="padding:8px 14px;font-size:12px">직접 입력</button>
+                </div>
+              </div>
+
+              <!-- AI 로딩 -->
+              <div id="ai-fill-loading" style="display:none;margin-top:10px;background:var(--card2);border-radius:10px;padding:14px 16px;align-items:center;gap:10px">
+                <div class="spinner" style="width:20px;height:20px;border-width:2px;margin:0"></div>
+                <span style="font-size:13px;color:var(--text2)" id="ai-fill-loading-txt">AI가 식물 정보를 검색 중...</span>
+              </div>
+
+              <div class="field-label" style="margin-top:14px">학명</div>
+              <input class="inp" id="a-species" type="text" placeholder="AI가 자동으로 채워줍니다">
+
+              <div class="field-label">식물 타입</div>
+              <div class="type-grid" id="type-chips"></div>
+
+              <div class="field-label">입양일</div>
+              <input class="inp" id="a-date" type="date">
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;gap:10px;margin-top:4px">
+          <button class="btn btn-soft btn-lg" onclick="navTo('plants')">취소</button>
+          <button class="btn btn-primary btn-lg" onclick="doAdd()">등록하기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: CALENDAR -->
+    <div class="page" id="page-calendar">
+      <div class="cal-layout">
+        <!-- LEFT: Calendar -->
+        <div class="cal-left">
+          <div class="card-outer">
+            <div class="card-inner">
+              <div class="cal-header">
+                <button class="cal-nav-btn" onclick="calPrev()">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <span id="cal-month-label" class="cal-month-label"></span>
+                <button class="cal-nav-btn" onclick="calNext()">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+              <div class="cal-weekdays">
+                <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+              </div>
+              <div class="cal-grid" id="cal-grid"></div>
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div class="cal-legend">
+            <div class="cal-legend-item"><span class="cal-dot" style="background:var(--info)"></span> 급수 완료 (기록)</div>
+            <div class="cal-legend-item"><span class="cal-dot" style="background:var(--warn)"></span> 급수 예정</div>
+            <div class="cal-legend-item"><span class="cal-dot" style="background:var(--danger)"></span> 급수 초과</div>
+            <div class="cal-legend-item"><span class="cal-dot today-dot"></span> 오늘</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Day detail + Timeline -->
+        <div class="cal-right">
+          <div id="cal-day-panel">
+            <div class="cal-day-empty">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+              <p>날짜를 클릭하면<br>급수 일정을 확인할 수 있어요</p>
+            </div>
+          </div>
+
+          <!-- Upcoming schedule -->
+          <div class="card-outer" style="margin-top:16px">
+            <div class="card-inner">
+              <div class="card-head">
+                <h3 style="display:flex;align-items:center;gap:8px">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  앞으로 14일 급수 일정
+                </h3>
+              </div>
+              <div class="card-body" id="cal-upcoming" style="padding:8px 14px 12px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: SETTINGS -->
+    <div class="page" id="page-settings">
+      <div class="settings-center">
+
+        <!-- API 키 — 눈에 잘 띄게 강조 -->
+        <div class="card-outer" style="border:2px solid var(--accent);border-radius:13px">
+          <div class="card-inner" style="border-radius:11px;overflow:hidden">
+            <div class="card-head" style="background:linear-gradient(135deg,var(--primary),var(--primary2));padding:14px 16px">
+              <h3 style="color:white;display:flex;align-items:center;gap:8px">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                Google AI Studio API 키
+              </h3>
+            </div>
+            <div class="card-body">
+              <p style="font-size:13px;color:var(--muted);margin-bottom:12px">
+                AI 분석 및 식물 자동 인식에 사용됩니다.<br>
+                <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--accent);font-weight:700">aistudio.google.com/apikey</a> 에서 무료로 발급받을 수 있어요.
+              </p>
+              <div style="position:relative;display:flex;gap:8px;align-items:center">
+                <input class="inp" id="s-apikey" type="password" placeholder="여기에 API 키를 붙여넣으세요..." style="flex:1;font-family:'DM Mono',monospace;font-size:13px;letter-spacing:0.5px">
+                <button class="btn btn-soft" id="s-showkey-btn" onclick="toggleApiKeyVisibility()" style="padding:10px 12px;flex-shrink:0;display:flex;align-items:center;gap:5px;font-size:12px">
+                  <svg id="eye-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  표시
+                </button>
+              </div>
+              <div id="api-key-status" style="margin-top:8px;font-size:12px;display:flex;align-items:center;gap:5px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-outer">
+          <div class="card-inner">
+            <div class="card-head"><h3>테마</h3></div>
+            <div class="card-body">
+              <div class="radio-row">
+                <label class="radio-opt"><input type="radio" name="s-theme" value="light" checked> 라이트 모드</label>
+                <label class="radio-opt"><input type="radio" name="s-theme" value="dark"> 다크 모드</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-outer">
+          <div class="card-inner">
+            <div class="card-head"><h3 style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> 브라우저 알림</h3></div>
+            <div class="card-body">
+              <p style="font-size:13px;color:var(--muted);margin-bottom:12px">급수 시간이 되면 브라우저 알림을 받을 수 있습니다.<br>앱이 백그라운드에 있어도 알림이 표시됩니다.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                <button class="btn" id="notif-perm-btn" onclick="requestNotifPermission()" style="padding:10px 18px;font-size:13px;border-radius:8px;display:inline-flex;align-items:center;gap:7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> 알림 권한 허용하기</button>
+                <button class="btn btn-soft" onclick="testNotif()" style="padding:10px 18px;font-size:13px;display:inline-flex;align-items:center;gap:7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> 테스트 알림 보내기</button>
+              </div>
+              <p style="font-size:11px;color:var(--muted);margin-top:10px;display:flex;align-items:flex-start;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> 브라우저 탭이 열려 있어야 알림이 발송됩니다. 탭을 닫으면 예약된 알림이 취소됩니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-outer">
+          <div class="card-inner">
+            <div class="card-head"><h3>앱 정보</h3></div>
+            <div class="card-body">
+              <div class="info-row"><span class="lbl">버전</span><span class="val">2.6 (Web)</span></div>
+              <div class="info-row"><span class="lbl">모델</span><span class="val">Gemma 3 27B (Google)</span></div>
+              <div class="info-row"><span class="lbl">저장소</span><span class="val">localStorage (브라우저)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:6px">
+          <button class="btn btn-primary btn-lg" onclick="saveSettings()">설정 저장</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- 하단 탭바 (모바일) -->
+<div id="tab-bar">
+  <button class="tab-item active" id="tab-plants" onclick="navTo('plants')">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7EA893" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    내 식물
+  </button>
+  <button class="tab-item" id="tab-add" onclick="navTo('add')">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7EA893" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    등록
+  </button>
+  <button class="tab-item" id="tab-calendar" onclick="navTo('calendar')">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7EA893" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+    캘린더
+  </button>
+  <button class="tab-item" id="tab-settings" onclick="navTo('settings')">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7EA893" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    설정
+  </button>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" style="display:none">
+  <div class="modal">
+    <h3 id="modal-title"></h3>
+    <p id="modal-msg"></p>
+    <div class="modal-btns" id="modal-btns"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  ▼ API 키를 여기에 입력하세요 ▼
+const GOOGLE_API_KEY = '';
+//  ▲ API 키를 여기에 입력하세요 ▲
+// ══════════════════════════════════════════════════════
+
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const DATA_KEY = 'plantcare_v2';
+let appData = loadData();
+let curPid = null;
+let selectedLeafConds = new Set();
+let selectedLeafColor = '진한 초록';
+let selectedPlantType = '관엽식물';
+let analyzeTimeout = null;
+let dotInterval = null;
+
+const PLANT_TYPES = [
+  ['관엽식물','Foliage'],['다육식물','Succulent'],['허브','Herb'],
+  ['선인장','Cactus'],['양치식물','Fern'],['난초','Orchid'],
+  ['덩굴식물','Vine'],['수생식물','Aquatic'],['기타','Other']
+];
+const LEAF_CONDS = ['건강','축 처짐','말림','황변','갈변','반점','해충 흔적','새잎 발생'];
+const LEAF_COLORS = ['진한 초록','연한 초록','황록색','노란빛','갈색','붉은빛','창백함'];
+const COLOR_HEX = {'진한 초록':'#2D6A4F','연한 초록':'#74C69D','황록색':'#B5C99A','노란빛':'#F0C040','갈색':'#795548','붉은빛':'#C0392B','창백함':'#B0BEC5'};
+const TYPE_COLOR = {'Foliage':'#52B788','Succulent':'#95D5B2','Herb':'#74C69D','Cactus':'#B5C99A','Fern':'#90C4A0','Orchid':'#A8C8E8','Vine':'#68B89A','Aquatic':'#7AB8D4','Other':'#C4B5A0'};
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(DATA_KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (!d.plants) d.plants = [];
+      if (!d.settings) d.settings = { theme:'light', api_key:'', sound:true };
+      d.settings.theme = d.settings.theme || 'light';
+      d.settings.api_key = d.settings.api_key || '';
+      d.plants.forEach(p => {
+        p.species = p.species || '미분류';
+        p.type_kr = p.type_kr || '기타';
+        p.type_en = p.type_en || 'Other';
+        p.date_added = p.date_added || new Date().toISOString().slice(0,10);
+        p.last_water_hours = p.last_water_hours || 0;
+        p.status = p.status || 'ok';
+        p.next_water_hours = p.next_water_hours || 0;
+        p.last_analyzed = p.last_analyzed || 0;
+      });
+      return d;
+    }
+  } catch(e) {}
+  return { plants:[], settings:{ theme:'light', api_key:'', sound:true }};
+}
+
+function saveData() { localStorage.setItem(DATA_KEY, JSON.stringify(appData)); }
+
+function uuid() {
+  return ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>
+    (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+}
+
+// ── THEME ─────────────────────────────────────────────────────────────────────
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  // 버튼은 "누르면 전환될 모드"를 표시
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = t === 'light' ? '다크 모드로' : '라이트 모드로';
+  document.querySelectorAll('input[name="s-theme"]').forEach(r => { r.checked = (r.value === t); });
+}
+
+function toggleTheme() {
+  const cur = appData.settings.theme || 'light';
+  const next = cur === 'light' ? 'dark' : 'light';
+  appData.settings.theme = next;
+  saveData();
+  applyTheme(next);
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+function navTo(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sb-nav button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-item').forEach(b => b.classList.remove('active'));
+
+  const pg = document.getElementById('page-' + name);
+  if (pg) { pg.classList.add('active'); pg.classList.add('page-enter'); setTimeout(() => pg.classList.remove('page-enter'), 300); }
+  const navBtn = document.getElementById('nav-' + name);
+  if (navBtn) navBtn.classList.add('active');
+  const tabBtn = document.getElementById('tab-' + name);
+  if (tabBtn) tabBtn.classList.add('active');
+
+  const titles = { plants:'내 식물', add:'새 식물 등록', settings:'설정', detail:'식물 상세 / AI 분석', calendar:'급수 캘린더' };
+  document.getElementById('page-title').textContent = titles[name] || '';
+
+  const topR = document.getElementById('topbar-right');
+  if (name === 'plants') {
+    topR.innerHTML = '<div id="search-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="search-inp" placeholder="식물 검색..." oninput="renderList()"></div>';
+  } else if (name === 'calendar') {
+    topR.innerHTML = '<button class="btn btn-tag" onclick="calGoToday()" style="font-size:12px;padding:6px 14px">오늘로 이동</button>';
+  } else {
+    topR.innerHTML = '';
+  }
+
+  if (name === 'plants') renderList();
+  if (name === 'settings') loadSettingsPage();
+  if (name === 'calendar') { calRender(); renderUpcoming(); }
+}
+
+// ── PLANTS LIST ───────────────────────────────────────────────────────────────
+function remainingHours(p) {
+  const nw = parseFloat(p.next_water_hours) || 0;
+  const la = parseFloat(p.last_analyzed) || 0;
+  if (nw <= 0 || la <= 0) return 0;
+  const elapsed = (Date.now() / 1000 - la) / 3600;
+  return Math.max(0, nw - elapsed);
+}
+
+function fmtHours(h) {
+  h = parseFloat(h) || 0;
+  if (h <= 0) return '지금';
+  if (h >= 24) { const d = h/24; return d >= 10 ? `${Math.round(d)}일 후` : `${d.toFixed(1)}일 후`; }
+  if (h >= 1) return `${Math.round(h)}시간 후`;
+  return `${Math.max(1, Math.round(h*60))}분 후`;
+}
+
+function renderList() {
+  const grid = document.getElementById('plant-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  const q = (document.getElementById('search-inp')?.value || '').trim().toLowerCase();
+  const all = appData.plants || [];
+  const plants = all.filter(p => !q || p.name.toLowerCase().includes(q) || (p.species||'').toLowerCase().includes(q));
+
+  document.getElementById('cnt-badge').textContent = `총 ${all.length}그루`;
+  const dueCount = all.filter(p => { const r = remainingHours(p); return r > 0 && r < 24; }).length;
+  document.getElementById('due-badge').textContent = `24시간 내 급수 예정 ${dueCount}그루`;
+  updateSidebarSummary();
+
+  if (!plants.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:span 2"><div class="empty-card"><h3>등록된 식물이 없습니다</h3><p>왼쪽 메뉴의 '새 식물 등록'에서 시작하세요.</p><button class="btn btn-primary" onclick="navTo('add')">새 식물 등록</button></div></div>`;
+    return;
+  }
+
+  plants.forEach(p => {
+    const rem = remainingHours(p);
+    let statusKey, statusText;
+    if (!p.next_water_hours) { statusKey='info'; statusText='미분석'; }
+    else if (rem < 6) { statusKey='bad'; statusText='급수 임박'; }
+    else if (rem < 24) { statusKey='warn'; statusText='곧 급수'; }
+    else { statusKey = p.status || 'ok'; statusText = {ok:'양호',warn:'관찰 필요',bad:'주의'}[statusKey] || '양호'; }
+
+    const statusColors = { ok:'var(--success)', warn:'var(--warn)', bad:'var(--danger)', info:'var(--info)' };
+    const barColor = TYPE_COLOR[p.type_en] || '#74C69D';
+    const lastH = parseFloat(p.last_water_hours) || 0;
+    const lastWater = lastH <= 0 ? '미기록' : lastH >= 24 ? `${Math.floor(lastH/24)}일 전` : `${Math.floor(lastH)}시간 전`;
+    const nextWater = p.next_water_hours > 0 ? fmtHours(rem) : '미분석';
+    const nextColor = rem < 6 ? 'var(--danger)' : rem < 24 ? 'var(--warn)' : 'var(--success)';
+
+    const card = document.createElement('div');
+    card.className = 'plant-card';
+    card.innerHTML = `
+      <div class="plant-card-inner">
+        <div class="plant-card-bar" style="background:${barColor}"></div>
+        <div class="plant-card-body">
+          <div class="plant-card-row1">
+            <h4>${esc(p.name)}</h4>
+            <span class="status-badge" style="background:${statusColors[statusKey]}">${statusText}</span>
+          </div>
+          <div class="plant-species">${esc(p.species || '')}</div>
+          <div class="plant-divider"></div>
+          <div class="plant-stats">
+            <div class="stat-box"><div class="stat-val">${lastWater}</div><div class="stat-lbl">마지막 급수</div></div>
+            <div class="stat-divider"></div>
+            <div class="stat-box"><div class="stat-val" style="color:${p.next_water_hours > 0 ? nextColor : 'var(--muted)'}">${nextWater}</div><div class="stat-lbl">다음 급수</div></div>
+            <div class="stat-divider"></div>
+            <div class="stat-box"><div class="stat-val" style="color:var(--text2)">${esc(p.type_kr)}</div><div class="stat-lbl">타입</div></div>
+          </div>
+          <div class="plant-btns">
+            <button class="btn btn-primary" onclick="openDetail('${p.id}')">상세/AI 분석</button>
+            <button class="btn btn-danger" onclick="delPlant(event,'${p.id}')">삭제</button>
+          </div>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function delPlant(e, pid) {
+  e.stopPropagation();
+  const p = appData.plants.find(x => x.id === pid);
+  if (!p) return;
+  showModal('삭제 확인', `'${p.name}'을(를) 삭제할까요?`, [
+    { text:'취소', cls:'btn-soft', cb: hideModal },
+    { text:'삭제', cls:'btn-danger', cb: () => {
+      appData.plants = appData.plants.filter(x => x.id !== pid);
+      saveData(); hideModal(); renderList(); updateSidebarSummary();
+    }}
+  ]);
+}
+
+// ── DETAIL ────────────────────────────────────────────────────────────────────
+function buildLeafChips() {
+  const el = document.getElementById('leaf-cond-chips');
+  if (!el) return;
+  el.innerHTML = '';
+  LEAF_CONDS.forEach(c => {
+    const chip = document.createElement('span');
+    chip.className = 'chip' + (selectedLeafConds.has(c) ? ' selected' : '');
+    chip.textContent = c;
+    chip.onclick = () => {
+      if (selectedLeafConds.has(c)) selectedLeafConds.delete(c); else selectedLeafConds.add(c);
+      chip.classList.toggle('selected');
+    };
+    el.appendChild(chip);
+  });
+}
+
+function buildColorChips() {
+  const el = document.getElementById('leaf-color-chips');
+  if (!el) return;
+  el.innerHTML = '';
+  LEAF_COLORS.forEach(c => {
+    const chip = document.createElement('span');
+    chip.className = 'color-chip' + (c === selectedLeafColor ? ' selected' : '');
+    chip.innerHTML = `<span class="color-dot" style="background:${COLOR_HEX[c]||'#74C69D'}"></span>${c}`;
+    chip.onclick = () => {
+      selectedLeafColor = c;
+      document.querySelectorAll('.color-chip').forEach(x => x.classList.remove('selected'));
+      chip.classList.add('selected');
+    };
+    el.appendChild(chip);
+  });
+}
+
+function openDetail(pid) {
+  curPid = pid;
+  const p = appData.plants.find(x => x.id === pid);
+  if (!p) return;
+
+  document.getElementById('detail-title-lbl').textContent = p.name;
+  document.getElementById('d-name').textContent = p.name;
+  document.getElementById('d-species').textContent = p.species || '';
+  document.getElementById('d-type').textContent = p.type_kr || '기타';
+
+  const lastH = parseFloat(p.last_water_hours) || 0;
+  document.getElementById('d-hours').value = lastH > 0 ? (Number.isInteger(lastH) ? lastH : lastH) : '';
+  document.getElementById('d-water').value = '';
+  document.getElementById('d-memo').value = '';
+
+  selectedLeafConds.clear();
+  selectedLeafColor = LEAF_COLORS[0];
+  buildLeafChips();
+  buildColorChips();
+
+  document.getElementById('result-pane').innerHTML = emptyResultHTML();
+  navTo('detail');
+}
+
+function emptyResultHTML() {
+  return `<div class="empty-result">
+    <h3>분석 대기 중</h3>
+    <p>왼쪽 상태 입력을 작성한 뒤<br>AI 분석 실행 버튼을 눌러주세요.</p>
+    <div class="empty-result-info">분석 결과에는 다음 급수 시기와 관리 팁이 포함됩니다.</div>
+  </div>`;
+}
+
+// ── AI ANALYZE ────────────────────────────────────────────────────────────────
+async function runAnalyze() {
+  const p = appData.plants.find(x => x.id === curPid);
+  if (!p) return;
+
+  const waterRaw = document.getElementById('d-water').value.trim();
+  const hoursRaw = document.getElementById('d-hours').value.trim();
+  const waterVal = waterRaw !== '' ? parseFloat(waterRaw) : null;
+  const hoursVal = hoursRaw !== '' ? parseFloat(hoursRaw) : null;
+
+  if (waterRaw && (isNaN(waterVal) || waterVal < 0)) { showAlert('입력 오류', '급수량은 0 이상의 숫자로 입력해주세요. (예: 200)'); return; }
+  if (hoursRaw && (isNaN(hoursVal) || hoursVal < 0)) { showAlert('입력 오류', '마지막 급수 시간은 0 이상의 숫자로 입력해주세요. (예: 24)'); return; }
+
+  const water = waterVal === null ? '미기재' : String(Number.isInteger(waterVal) ? waterVal : waterVal);
+  const hours = hoursVal === null ? '미기재' : String(Number.isInteger(hoursVal) ? hoursVal : hoursVal);
+  const conds = [...selectedLeafConds].length ? [...selectedLeafConds].join(', ') : '미기재';
+  const sun = document.getElementById('d-sun').value;
+  const soil = document.getElementById('d-soil').value;
+  const memo = document.getElementById('d-memo').value.trim() || '없음';
+
+  if (hoursVal !== null) { p.last_water_hours = hoursVal; saveData(); }
+
+  const btn = document.getElementById('analyze-btn');
+  btn.disabled = true; btn.textContent = '분석 중...';
+
+  document.getElementById('result-pane').innerHTML = `
+    <div class="loading-panel">
+      <h3>AI 분석 중</h3>
+      <div class="spinner"></div>
+      <p id="loading-txt">Gemma 3 27B 분석 준비 중</p>
+      <p class="sub">잠시만 기다려 주세요...</p>
+    </div>`;
+
+  let dot = 0;
+  dotInterval = setInterval(() => {
+    const dots = ['','.','..','.​.​.'];
+    const el = document.getElementById('loading-txt');
+    if (el) el.textContent = 'Gemma 3 27B 분석 중' + dots[dot % 4];
+    dot++;
+  }, 450);
+
+  const prompt = `식물 전문가로서 아래 데이터를 분석하여 4줄 한국어 브리핑을 작성하세요.
+
+식물: ${p.name} (${p.species||''}) / 타입: ${p.type_kr||''}
+급수량: ${water}ml | 마지막 급수: ${hours}시간 전
+잎 상태: ${conds} | 잎 색깔: ${selectedLeafColor}
+일조량: ${sun} | 흙 상태: ${soil}
+메모: ${memo}
+
+1줄: 현재 상태 평가
+2줄: 다음 급수 시기 (정확히 몇 시간/일 후)
+3줄: 핵심 관리 팁
+4줄: 주의사항 또는 향후 방향
+
+출력 형식 (JSON만, 다른 텍스트 금지):
+{"lines":["줄1","줄2","줄3","줄4"],"next_water_hours":숫자}`;
+
+  try {
+    const result = await callGemma(prompt);
+    doneAnalyze(p, result, hoursVal);
+  } catch(e) {
+    doneAnalyze(p, { lines:[`오류: ${e.message}`,'','',''], next_water_hours:48 }, hoursVal);
+  }
+}
+
+async function callGemma(prompt) {
+  const apiKey = appData.settings.api_key || GOOGLE_API_KEY || '';
+  if (!apiKey) return demoResult();
+
+  const model = 'gemma-3-27b-it';
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+
+  const resp = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.3, maxOutputTokens: 512 }
+    })
+  });
+
+  if (!resp.ok) {
+    let errMsg = resp.statusText;
+    try { const errData = await resp.json(); errMsg = errData.error?.message || errMsg; } catch(e) {}
+    return { lines:[`API 오류: ${errMsg}`, '', '', ''], next_water_hours: 48 };
+  }
+
+  const payload = await resp.json();
+  const cands = payload.candidates || [];
+  if (!cands.length) return { lines:['AI 응답이 비어 있습니다.','','',''], next_water_hours:48 };
+
+  const parts = cands[0]?.content?.parts || [];
+  if (!parts.length) return { lines:['AI 응답 형식을 읽을 수 없습니다.','','',''], next_water_hours:48 };
+
+  const raw = parts[0].text || '';
+  return safeParseAI(raw);
+}
+
+function safeParseAI(text) {
+  const cleaned = text.replace(/```json|```/gi,'').trim();
+  try { return normalizeAI(JSON.parse(cleaned)); } catch(e) {}
+  const m = cleaned.match(/\{[\s\S]*\}/);
+  if (m) { try { return normalizeAI(JSON.parse(m[0])); } catch(e) {} }
+  return { lines:[cleaned.slice(0,200),'','',''], next_water_hours:48 };
+}
+
+function normalizeAI(r) {
+  if (!r || typeof r !== 'object') return demoResult();
+  let lines = Array.isArray(r.lines) ? r.lines.map(x => String(x||'').trim()).slice(0,4) : ['','','',''];
+  while (lines.length < 4) lines.push('');
+  let nh = parseFloat(r.next_water_hours) || 48;
+  if (nh < 1) nh = 1; if (nh > 336) nh = 336;
+  return { lines, next_water_hours: nh };
+}
+
+function demoResult() {
+  return {
+    lines: [
+      '현재 식물은 전반적으로 안정적이나 흙 상태와 잎 색을 바탕으로 지속 모니터링이 필요합니다.',
+      '마지막 급수 이후 경과 시간을 고려할 때 약 48시간 후 급수를 권장합니다.',
+      '잎 먼지를 주기적으로 제거하고 통풍이 잘 되는 환경을 유지하면 광합성 효율이 향상됩니다.',
+      '설정 메뉴에서 Google AI Studio API 키를 입력하면 실제 Gemma 3 27B 분석이 시작됩니다.'
+    ],
+    next_water_hours: 48
+  };
+}
+
+function doneAnalyze(p, result, hoursVal) {
+  clearInterval(dotInterval);
+  document.getElementById('analyze-btn').disabled = false;
+  document.getElementById('analyze-btn').textContent = 'AI 분석 실행 — Gemma 3 27B';
+
+  const norm = normalizeAI(result);
+  const { lines, next_water_hours: nh } = norm;
+
+  showResult(lines, nh);
+
+  p.next_water_hours = nh;
+  p.last_analyzed = Date.now() / 1000;
+  p.status = nh >= 24 ? 'ok' : 'warn';
+  if (hoursVal !== null) p.last_water_hours = hoursVal;
+  saveData();
+  scheduleNotif(p);
+  renderList();
+  updateSidebarSummary();
+}
+
+function showResult(lines, nh) {
+  const future = new Date(Date.now() + nh*3600000);
+  const futureStr = future.toISOString().replace('T',' ').slice(0,16);
+  const titles = ['현재 상태','급수 권장','관리 팁','주의사항'];
+  const accents = ['var(--success)','var(--info)','var(--primary2)','var(--warn)'];
+  const tagBgs = ['#E8F5EE','#E3EEF9','#E8F5EE','#FEF6E4'];
+
+  let itemsHTML = lines.map((line, i) => {
+    if (!line.trim()) return '';
+    return `<div class="result-item">
+      <div class="result-bar" style="background:${accents[i]}"></div>
+      <div class="result-content">
+        <span class="result-tag" style="background:${tagBgs[i]};color:${accents[i]}">${titles[i]}</span>
+        <div class="result-text">${esc(line)}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('result-pane').innerHTML = `
+    <div class="result-panel">
+      <div class="result-head">
+        <span>분석 결과</span>
+        <span>Gemma 3 27B · Google AI Studio</span>
+      </div>
+      ${itemsHTML}
+      <div class="result-footer">
+        <div class="next-water-label">다음 급수 권장</div>
+        <div class="next-water-val">${fmtHours(nh)}</div>
+        <div class="notif-sched">
+          <span>알림 예정: ${futureStr}</span>
+          <span class="sched-badge">예약됨</span>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ── NOTIFICATIONS ─────────────────────────────────────────────────────────────
+const schedTimers = {};
+let notifPermission = Notification.permission;
+
+async function requestNotifPermission() {
+  if (!('Notification' in window)) {
+    showAlert('알림 미지원', '이 브라우저는 알림을 지원하지 않습니다.');
+    return false;
+  }
+  if (notifPermission === 'granted') return true;
+  const result = await Notification.requestPermission();
+  notifPermission = result;
+  updateNotifBtnUI();
+  return result === 'granted';
+}
+
+function updateNotifBtnUI() {
+  const btn = document.getElementById('notif-perm-btn');
+  if (!btn) return;
+  if (notifPermission === 'granted') {
+    btn.textContent = '✓ 알림 허용됨';
+    btn.style.background = 'var(--success)';
+    btn.style.color = 'white';
+    btn.disabled = true;
+  } else if (notifPermission === 'denied') {
+    btn.textContent = '✕ 알림 차단됨 (브라우저 설정에서 변경)';
+    btn.style.background = 'var(--danger)';
+    btn.style.color = 'white';
+    btn.disabled = true;
+  } else {
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;vertical-align:middle"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> 알림 권한 허용하기';
+    btn.style.background = 'var(--accent)';
+    btn.style.color = 'white';
+    btn.disabled = false;
+  }
+}
+
+function sendToSW(msg) {
+  if (!('serviceWorker' in navigator)) return;
+  const send = () => {
+    if (navigator.serviceWorker.controller) {
+      navigator.serviceWorker.controller.postMessage(msg);
+    }
+  };
+  if (navigator.serviceWorker.controller) {
+    send();
+  } else {
+    navigator.serviceWorker.ready.then(send);
+  }
+}
+
+function scheduleNotif(p) {
+  // 기존 타이머 취소
+  if (schedTimers[p.id]) clearTimeout(schedTimers[p.id]);
+  const rem = remainingHours(p);
+  if (rem <= 0) return;
+
+  // 인앱 타이머 (탭 열려있을 때)
+  schedTimers[p.id] = setTimeout(() => {
+    fireNotif(p.name, `${p.name}에 물을 줄 시간이 되었습니다!`);
+  }, rem * 3600 * 1000);
+
+  // SW에 알림 예약 전달 (탭 닫혀있을 때 — IndexedDB에 영속화)
+  sendToSW({
+    type: 'SCHEDULE_NOTIF',
+    id: p.id,
+    name: p.name,
+    fireAt: Date.now() + rem * 3600 * 1000
+  });
+}
+
+function fireNotif(title, body) {
+  // 사이드바 인앱 알림은 항상 표시
+  showSidebarNotif(body);
+
+  // 브라우저 푸시 알림
+  if (notifPermission === 'granted') {
+    try {
+      const n = new Notification(`🌿 PlantCare — ${title}`, {
+        body,
+        icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text y="52" font-size="52">🌱</text></svg>',
+        badge: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text y="52" font-size="52">🌿</text></svg>',
+        tag: 'plantcare-water',
+        renotify: true,
+        silent: false,
+      });
+      n.onclick = () => { window.focus(); n.close(); };
+    } catch(e) { console.warn('Notification failed:', e); }
+  }
+}
+
+function showSidebarNotif(msg) {
+  const cont = document.getElementById('sb-notifs');
+  const el = document.createElement('div');
+  el.className = 'sb-notif-item';
+  el.innerHTML = `<div class="notif-title" style="display:flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#74C69D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> 물 주기 알림</div><div class="notif-msg">${esc(msg)}</div><button onclick="this.parentElement.remove()">닫기</button>`;
+  cont.appendChild(el);
+  setTimeout(() => { if (el.parentElement) el.remove(); }, 12000);
+}
+
+// 테스트 알림
+function testNotif() {
+  fireNotif('테스트', '알림이 정상적으로 작동합니다! 🌱');
+}
+
+// ── ADD PLANT ─────────────────────────────────────────────────────────────────
+function buildTypeChips() {
+  const el = document.getElementById('type-chips');
+  if (!el) return;
+  el.innerHTML = '';
+  PLANT_TYPES.forEach(([kr, en]) => {
+    const chip = document.createElement('span');
+    chip.className = 'type-chip' + (kr === selectedPlantType ? ' selected' : '');
+    chip.textContent = kr;
+    chip.onclick = () => {
+      selectedPlantType = kr;
+      document.querySelectorAll('.type-chip').forEach(x => x.classList.remove('selected'));
+      chip.classList.add('selected');
+    };
+    el.appendChild(chip);
+  });
+}
+
+// ── AI PLANT INFO FILL ────────────────────────────────────────────────────────
+let aiFillResult = null;
+let aiFillDebounce = null;
+
+function onNameInput() {
+  // 이름 지우면 프리뷰 초기화
+  const name = document.getElementById('a-name').value.trim();
+  if (!name) {
+    dismissAiFill();
+  }
+}
+
+async function aiFillPlantInfo() {
+  const name = document.getElementById('a-name').value.trim();
+  if (!name) { showAlert('입력 필요', '식물 이름을 먼저 입력해주세요.'); return; }
+
+  const btn = document.getElementById('ai-fill-btn');
+  const preview = document.getElementById('ai-fill-preview');
+  const loading = document.getElementById('ai-fill-loading');
+
+  preview.style.display = 'none';
+  loading.style.display = 'flex';
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+
+  let dot = 0;
+  const dotInt = setInterval(() => {
+    const el = document.getElementById('ai-fill-loading-txt');
+    const dots = ['AI가 식물 정보를 검색 중', 'AI가 식물 정보를 검색 중.', 'AI가 식물 정보를 검색 중..', 'AI가 식물 정보를 검색 중...'];
+    if (el) el.textContent = dots[dot++ % 4];
+  }, 400);
+
+  try {
+    const result = await callGemmaPlantInfo(name);
+    clearInterval(dotInt);
+    aiFillResult = result;
+    loading.style.display = 'none';
+    showAiFillPreview(result);
+  } catch(e) {
+    clearInterval(dotInt);
+    loading.style.display = 'none';
+    showAlert('오류', `AI 인식 실패: ${e.message}`);
+  }
+
+  btn.disabled = false;
+  btn.style.opacity = '1';
+}
+
+async function callGemmaPlantInfo(name) {
+  const apiKey = appData.settings?.api_key || GOOGLE_API_KEY || '';
+
+  // API 키 없으면 내장 지식으로 fallback
+  if (!apiKey) {
+    return fallbackPlantInfo(name);
+  }
+
+  const prompt = `당신은 식물학 전문가입니다. 아래 한국 식물 이름에 해당하는 정확한 학명과 정보를 JSON으로만 출력하세요.
+
+식물 이름: "${name}"
+
+중요 규칙:
+- 한국 식물 이름은 고유한 식물을 가리킵니다. 비슷한 이름의 다른 식물과 혼동하지 마세요.
+- 예시: "꽃치자"는 Gardenia jasminoides (치자나무)이고, Tabernaemontana divaricata(크레이프 자스민)가 아닙니다.
+- 예시: "스투키"는 Sansevieria cylindrica이고 일반 산세베리아가 아닙니다.
+- 확실하지 않으면 confidence를 "low"로 설정하세요.
+- 반드시 JSON만 출력하고 다른 텍스트는 절대 출력하지 마세요.
+
+출력 형식:
+{"scientific_name":"정확한 학명","common_name_ko":"한국어 일반명","type_kr":"관엽식물/다육식물/허브/선인장/양치식물/난초/덩굴식물/수생식물/기타 중 정확히 하나","description":"이 식물의 핵심 특징 (한국어, 40자 이내)","confidence":"high/medium/low"}
+
+인식 불가 시: {"scientific_name":"","common_name_ko":"","type_kr":"기타","description":"식물 이름을 인식하지 못했습니다. 직접 입력해주세요.","confidence":"low"}`;
+
+  const model = 'gemma-3-27b-it';
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+
+  const resp = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.1, maxOutputTokens: 200 }
+    })
+  });
+
+  if (!resp.ok) throw new Error(`API ${resp.status}`);
+
+  const payload = await resp.json();
+  const raw = payload.candidates?.[0]?.content?.parts?.[0]?.text || '';
+  const cleaned = raw.replace(/```json|```/gi, '').trim();
+
+  let parsed;
+  try { parsed = JSON.parse(cleaned); }
+  catch(e) {
+    const m = cleaned.match(/\{[\s\S]*\}/);
+    if (m) parsed = JSON.parse(m[0]);
+    else throw new Error('JSON 파싱 실패');
+  }
+  return parsed;
+}
+
+function fallbackPlantInfo(name) {
+  // API 키 없을 때 내장 DB로 처리
+  const db = {
+    '몬스테라': { scientific_name: 'Monstera deliciosa', type_kr: '관엽식물', description: '독특한 구멍 뚫린 잎이 특징인 열대 식물' },
+    '스투키': { scientific_name: 'Sansevieria cylindrica', type_kr: '다육식물', description: '원통형 잎을 가진 강건한 공기정화 식물' },
+    '산세베리아': { scientific_name: 'Sansevieria trifasciata', type_kr: '다육식물', description: '음이온 방출로 유명한 공기정화 식물' },
+    '스파티필름': { scientific_name: 'Spathiphyllum wallisii', type_kr: '관엽식물', description: '흰 꽃이 피는 그늘에 강한 관엽식물' },
+    '고무나무': { scientific_name: 'Ficus elastica', type_kr: '관엽식물', description: '광택 있는 큰 잎을 가진 인기 관엽식물' },
+    '선인장': { scientific_name: 'Cactaceae spp.', type_kr: '선인장', description: '건조에 강한 가시 식물' },
+    '로즈마리': { scientific_name: 'Salvia rosmarinus', type_kr: '허브', description: '향기로운 요리용 허브 식물' },
+    '바질': { scientific_name: 'Ocimum basilicum', type_kr: '허브', description: '이탈리안 요리에 필수적인 허브' },
+    '알로에': { scientific_name: 'Aloe vera', type_kr: '다육식물', description: '피부 진정 효과로 유명한 다육식물' },
+    '페페로미아': { scientific_name: 'Peperomia obtusifolia', type_kr: '관엽식물', description: '다양한 잎 패턴을 가진 소형 관엽식물' },
+    '호야': { scientific_name: 'Hoya carnosa', type_kr: '덩굴식물', description: '별 모양 꽃이 피는 덩굴식물' },
+    '아이비': { scientific_name: 'Hedera helix', type_kr: '덩굴식물', description: '빠르게 자라는 덩굴 관엽식물' },
+    '수선화': { scientific_name: 'Narcissus pseudonarcissus', type_kr: '기타', description: '봄을 알리는 구근식물' },
+    '난초': { scientific_name: 'Orchidaceae spp.', type_kr: '난초', description: '아름다운 꽃이 피는 고급 식물' },
+    '팔레놉시스': { scientific_name: 'Phalaenopsis amabilis', type_kr: '난초', description: '나비 모양 꽃이 피는 인기 난초' },
+    '틸란드시아': { scientific_name: 'Tillandsia spp.', type_kr: '기타', description: '흙 없이 공중에서 자라는 에어플랜트' },
+    '워터코인': { scientific_name: 'Hydrocotyle leucocephala', type_kr: '수생식물', description: '동전 모양 잎의 수생식물' },
+    '칼라데아': { scientific_name: 'Calathea orbifolia', type_kr: '관엽식물', description: '화려한 줄무늬 잎의 열대 식물' },
+    '드라세나': { scientific_name: 'Dracaena marginata', type_kr: '관엽식물', description: '가늘고 긴 잎의 공기정화 식물' },
+    '행운목': { scientific_name: 'Dracaena fragrans', type_kr: '관엽식물', description: '행운을 가져온다는 인기 관엽식물' },
+    '꽃치자': { scientific_name: 'Gardenia jasminoides', type_kr: '관엽식물', description: '진한 향기의 흰 꽃이 피는 치자나무' },
+    '치자나무': { scientific_name: 'Gardenia jasminoides', type_kr: '관엽식물', description: '향기로운 흰 꽃과 주황 열매가 특징' },
+    '율마': { scientific_name: 'Cupressus macrocarpa', type_kr: '기타', description: '향기로운 실편백 계열 침엽수' },
+    '파키라': { scientific_name: 'Pachira aquatica', type_kr: '관엽식물', description: '손 모양 잎과 굵은 줄기가 특징인 행운목' },
+    '테이블야자': { scientific_name: 'Chamaedorea elegans', type_kr: '관엽식물', description: '실내에서 잘 자라는 소형 야자' },
+    '극락조화': { scientific_name: 'Strelitzia reginae', type_kr: '기타', description: '새 모양 꽃이 피는 열대 식물' },
+    '금전수': { scientific_name: 'Zamioculcas zamiifolia', type_kr: '관엽식물', description: '광택 잎과 강한 생명력의 관엽식물' },
+    '필로덴드론': { scientific_name: 'Philodendron hederaceum', type_kr: '덩굴식물', description: '하트 모양 잎의 인기 덩굴 관엽식물' },
+    '디펜바키아': { scientific_name: 'Dieffenbachia seguine', type_kr: '관엽식물', description: '무늬 있는 큰 잎의 열대 관엽식물' },
+    '아글라오네마': { scientific_name: 'Aglaonema commutatum', type_kr: '관엽식물', description: '화려한 무늬 잎의 그늘에 강한 식물' },
+  };
+
+  const key = Object.keys(db).find(k => name.includes(k) || k.includes(name));
+  if (key) return { ...db[key], confidence: 'high' };
+  return { scientific_name: '', type_kr: '기타', description: '직접 정보를 입력해주세요', confidence: 'low' };
+}
+
+function showAiFillPreview(result) {
+  const preview = document.getElementById('ai-fill-preview');
+  const rows = document.getElementById('ai-fill-rows');
+
+  const confColor = { high: 'var(--success)', medium: 'var(--warn)', low: 'var(--danger)' };
+  const confLabel = { high: '높음 — 정보가 정확합니다', medium: '보통 — 확인 후 사용하세요', low: '낮음 — 직접 수정을 권장합니다' };
+  const conf = result.confidence || 'medium';
+
+  const commonRow = result.common_name_ko && result.common_name_ko !== document.getElementById('a-name').value.trim()
+    ? `<div style="display:flex;gap:10px;align-items:baseline">
+        <span style="color:var(--muted);font-size:11px;width:52px;flex-shrink:0">일반명</span>
+        <span style="color:var(--text)">${esc(result.common_name_ko)}</span>
+       </div>` : '';
+
+  rows.innerHTML = `
+    ${commonRow}
+    <div style="display:flex;gap:10px;align-items:baseline">
+      <span style="color:var(--muted);font-size:11px;width:52px;flex-shrink:0">학명</span>
+      <span style="color:var(--text);font-style:italic">${esc(result.scientific_name || '알 수 없음')}</span>
+    </div>
+    <div style="display:flex;gap:10px;align-items:baseline">
+      <span style="color:var(--muted);font-size:11px;width:52px;flex-shrink:0">타입</span>
+      <span style="color:var(--text)">${esc(result.type_kr || '기타')}</span>
+    </div>
+    <div style="display:flex;gap:10px;align-items:baseline">
+      <span style="color:var(--muted);font-size:11px;width:52px;flex-shrink:0">특징</span>
+      <span style="color:var(--text2);font-size:12px">${esc(result.description || '')}</span>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:4px;padding-top:8px;border-top:1px solid var(--border)">
+      <span style="color:var(--muted);font-size:11px;width:52px;flex-shrink:0">신뢰도</span>
+      <span style="font-size:11px;font-weight:700;color:${confColor[conf]}">${confLabel[conf]}</span>
+    </div>`;
+
+  preview.style.display = 'block';
+  preview.style.animation = 'slideIn 0.2s ease';
+}
+
+function applyAiFill() {
+  if (!aiFillResult) return;
+  document.getElementById('a-species').value = aiFillResult.scientific_name || '';
+
+  // 타입 칩 자동 선택
+  const typeKr = aiFillResult.type_kr || '기타';
+  selectedPlantType = typeKr;
+  document.querySelectorAll('.type-chip').forEach(chip => {
+    chip.classList.toggle('selected', chip.textContent.trim() === typeKr);
+  });
+
+  document.getElementById('ai-fill-preview').style.display = 'none';
+  aiFillResult = null;
+
+  // 살짝 하이라이트 피드백
+  const specInp = document.getElementById('a-species');
+  specInp.style.boxShadow = '0 0 0 2px var(--accent)';
+  setTimeout(() => { specInp.style.boxShadow = ''; }, 1200);
+}
+
+function dismissAiFill() {
+  document.getElementById('ai-fill-preview').style.display = 'none';
+  document.getElementById('ai-fill-loading').style.display = 'none';
+  aiFillResult = null;
+}
+
+function doAdd() {
+  const name = document.getElementById('a-name').value.trim();
+  const species = document.getElementById('a-species').value.trim();
+  const dateVal = document.getElementById('a-date').value;
+
+  if (!name) { showAlert('입력 오류', '식물 이름을 입력해주세요.'); return; }
+
+  const [, en] = PLANT_TYPES.find(([kr]) => kr === selectedPlantType) || ['기타','Other'];
+  appData.plants.push({
+    id: uuid(), name, species: species || '미분류',
+    type_kr: selectedPlantType, type_en: en,
+    date_added: dateVal || new Date().toISOString().slice(0,10),
+    last_water_hours: 0, status:'ok', next_water_hours:0, last_analyzed:0
+  });
+  saveData();
+  document.getElementById('a-name').value = '';
+  document.getElementById('a-species').value = '';
+  document.getElementById('a-date').value = new Date().toISOString().slice(0,10);
+  dismissAiFill();
+  selectedPlantType = '관엽식물';
+  buildTypeChips();
+  navTo('plants');
+  showAlert('등록 완료', '식물이 등록되었습니다.');
+}
+
+// ── SETTINGS ──────────────────────────────────────────────────────────────────
+function loadSettingsPage() {
+  const s = appData.settings || {};
+  const keyEl = document.getElementById('s-apikey');
+  if (keyEl) keyEl.value = s.api_key || '';
+  document.querySelectorAll('input[name="s-theme"]').forEach(r => { r.checked = r.value === (s.theme||'light'); });
+  setTimeout(updateNotifBtnUI, 50);
+  updateApiKeyStatus();
+}
+
+function toggleApiKeyVisibility() {
+  const inp = document.getElementById('s-apikey');
+  const btn = document.getElementById('s-showkey-btn');
+  const isHidden = inp.type === 'password';
+  inp.type = isHidden ? 'text' : 'password';
+  btn.innerHTML = isHidden
+    ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg> 숨기기`
+    : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> 표시`;
+}
+
+function updateApiKeyStatus() {
+  const el = document.getElementById('api-key-status');
+  if (!el) return;
+  const key = appData.settings?.api_key || '';
+  if (!key) {
+    el.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> <span style="color:var(--warn)">API 키가 없으면 데모 모드로 동작합니다</span>`;
+  } else {
+    el.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span style="color:var(--success)">API 키가 저장되어 있습니다 (${key.slice(0,8)}...)</span>`;
+  }
+}
+
+function saveSettings() {
+  appData.settings = appData.settings || {};
+  appData.settings.api_key = document.getElementById('s-apikey').value.trim();
+  appData.settings.theme = document.querySelector('input[name="s-theme"]:checked')?.value || 'light';
+  saveData();
+  applyTheme(appData.settings.theme);
+  updateApiKeyStatus();
+  showAlert('저장 완료', '설정이 저장되었습니다.');
+}
+
+// ── SIDEBAR SUMMARY ───────────────────────────────────────────────────────────
+function updateSidebarSummary() {
+  const plants = appData.plants || [];
+  const total = plants.length;
+  const soon = plants.filter(p => { const r = remainingHours(p); return r > 0 && r < 24; }).length;
+  const unanalyzed = plants.filter(p => !(parseFloat(p.next_water_hours)||0)).length;
+  document.getElementById('sb-sum1').textContent = `총 ${total}그루 · 곧 급수 ${soon}그루`;
+  document.getElementById('sb-sum2').textContent = `미분석 ${unanalyzed}그루`;
+  // 모바일 배지
+  const mTotal = document.getElementById('m-total');
+  const mDue = document.getElementById('m-due');
+  const mUn = document.getElementById('m-unanalyzed');
+  if (mTotal) mTotal.textContent = `총 ${total}그루`;
+  if (mDue) mDue.textContent = `곧 급수 ${soon}그루`;
+  if (mUn) mUn.textContent = `미분석 ${unanalyzed}그루`;
+}
+
+// ── CALENDAR ──────────────────────────────────────────────────────────────────
+let calYear  = new Date().getFullYear();
+let calMonth = new Date().getMonth(); // 0-indexed
+let calSelectedDate = null; // 'YYYY-MM-DD'
+
+const KO_MONTHS = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+const KO_DAYS   = ['일','월','화','수','목','금','토'];
+const KO_MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// 각 식물의 급수 예정일(Date 객체들) 반환
+function getPlantWaterDates(p) {
+  const result = []; // { date: Date, status: 'done'|'upcoming'|'overdue' }
+  const la = parseFloat(p.last_analyzed) || 0;
+  const nw = parseFloat(p.next_water_hours) || 0;
+  const lastH = parseFloat(p.last_water_hours) || 0;
+  if (la <= 0 || nw <= 0) return result;
+
+  const now = Date.now();
+  const analyzedAt = la * 1000;
+
+  // 마지막 급수 시점
+  const lastWaterAt = analyzedAt - lastH * 3600 * 1000;
+
+  // 다음 급수 예정 시점
+  const nextWaterAt = analyzedAt + nw * 3600 * 1000;
+  // 그 이후도 주기대로 3회 더 표시
+  for (let i = 0; i < 4; i++) {
+    const waterAt = nextWaterAt + i * nw * 3600 * 1000;
+    const d = new Date(waterAt);
+    let status;
+    if (waterAt < now - 3600 * 1000) status = 'overdue';
+    else if (waterAt <= now + 3600 * 1000) status = 'done';
+    else status = 'upcoming';
+    result.push({ date: d, status });
+  }
+
+  // 마지막 급수도 'done'으로 표시
+  if (lastH > 0) {
+    result.push({ date: new Date(lastWaterAt), status: 'done' });
+  }
+  return result;
+}
+
+// 날짜 → 'YYYY-MM-DD'
+function dateKey(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+// 캘린더에서 날짜별 이벤트 맵 구성
+function buildEventMap() {
+  const map = {}; // 'YYYY-MM-DD' → [{plant, status}]
+  (appData.plants || []).forEach(p => {
+    getPlantWaterDates(p).forEach(({ date, status }) => {
+      const k = dateKey(date);
+      if (!map[k]) map[k] = [];
+      map[k].push({ plant: p, status, date });
+    });
+  });
+  return map;
+}
+
+function calRender() {
+  const label = document.getElementById('cal-month-label');
+  if (label) label.textContent = `${calYear}년 ${KO_MONTHS[calMonth]}`;
+
+  const grid = document.getElementById('cal-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  const today = new Date();
+  const todayKey = dateKey(today);
+  const eventMap = buildEventMap();
+
+  // 이번 달 1일의 요일
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  // 이번 달 마지막 날
+  const lastDate = new Date(calYear, calMonth + 1, 0).getDate();
+  // 이전 달 마지막 날
+  const prevLastDate = new Date(calYear, calMonth, 0).getDate();
+
+  const totalCells = Math.ceil((firstDay + lastDate) / 7) * 7;
+
+  for (let i = 0; i < totalCells; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell';
+
+    let cellDate;
+    let isOther = false;
+    if (i < firstDay) {
+      // 이전 달
+      const d = prevLastDate - firstDay + i + 1;
+      cellDate = new Date(calYear, calMonth - 1, d);
+      isOther = true;
+    } else if (i >= firstDay + lastDate) {
+      // 다음 달
+      const d = i - firstDay - lastDate + 1;
+      cellDate = new Date(calYear, calMonth + 1, d);
+      isOther = true;
+    } else {
+      const d = i - firstDay + 1;
+      cellDate = new Date(calYear, calMonth, d);
+    }
+
+    const k = dateKey(cellDate);
+    if (isOther) cell.classList.add('other-month');
+    if (k === todayKey) cell.classList.add('today');
+    if (k === calSelectedDate) cell.classList.add('selected');
+
+    // 날짜 숫자
+    const numEl = document.createElement('div');
+    numEl.className = 'cal-day-num';
+    numEl.textContent = cellDate.getDate();
+    cell.appendChild(numEl);
+
+    // 이벤트 점
+    const events = eventMap[k] || [];
+    if (events.length > 0) {
+      const dots = document.createElement('div');
+      dots.className = 'cal-dots';
+      const shown = events.slice(0, 4);
+      shown.forEach(ev => {
+        const dot = document.createElement('span');
+        dot.style.background = ev.status === 'done' ? 'var(--info)' : ev.status === 'overdue' ? 'var(--danger)' : 'var(--warn)';
+        dots.appendChild(dot);
+      });
+      cell.appendChild(dots);
+    }
+
+    cell.addEventListener('click', () => {
+      calSelectedDate = k;
+      calRender();
+      showDayPanel(k, events, cellDate);
+    });
+
+    grid.appendChild(cell);
+  }
+}
+
+function showDayPanel(k, events, cellDate) {
+  const panel = document.getElementById('cal-day-panel');
+  if (!panel) return;
+
+  const dow = KO_DAYS[cellDate.getDay()];
+  const dateStr = `${calYear}년 ${calMonth+1}월 ${cellDate.getDate()}일 (${dow})`;
+
+  if (!events || events.length === 0) {
+    panel.innerHTML = `
+      <div class="cal-day-panel">
+        <div class="cal-day-head">
+          <span>${dateStr}</span>
+          <span class="day-sub">일정 없음</span>
+        </div>
+        <div class="cal-empty-day">이 날은 급수 일정이 없어요</div>
+      </div>`;
+    return;
+  }
+
+  const statusLabel = { done: '급수 완료', upcoming: '급수 예정', overdue: '급수 초과' };
+  const statusColor = { done: 'var(--info)', upcoming: 'var(--warn)', overdue: 'var(--danger)' };
+
+  const rows = events.map(ev => {
+    const barColor = TYPE_COLOR[ev.plant.type_en] || '#74C69D';
+    const timeStr = ev.date.toLocaleTimeString('ko-KR', { hour:'2-digit', minute:'2-digit' });
+    return `<div class="cal-plant-row" onclick="openDetail('${ev.plant.id}')">
+      <div class="cal-plant-dot" style="background:${barColor}"></div>
+      <div class="cal-plant-info">
+        <div class="cal-plant-name">${esc(ev.plant.name)}</div>
+        <div class="cal-plant-sub">${esc(ev.plant.species || ev.plant.type_kr)} · ${timeStr}</div>
+      </div>
+      <span class="cal-plant-badge" style="background:${statusColor[ev.status]}">${statusLabel[ev.status]}</span>
+    </div>`;
+  }).join('');
+
+  panel.innerHTML = `
+    <div class="cal-day-panel">
+      <div class="cal-day-head">
+        <span>${dateStr}</span>
+        <span class="day-sub">${events.length}개 일정</span>
+      </div>
+      <div class="cal-day-list">${rows}</div>
+    </div>`;
+}
+
+function renderUpcoming() {
+  const el = document.getElementById('cal-upcoming');
+  if (!el) return;
+
+  const now = new Date();
+  const cutoff = new Date(now.getTime() + 14 * 24 * 3600 * 1000);
+
+  const items = [];
+  (appData.plants || []).forEach(p => {
+    getPlantWaterDates(p).forEach(({ date, status }) => {
+      if (status === 'upcoming' && date >= now && date <= cutoff) {
+        items.push({ plant: p, date, status });
+      }
+    });
+  });
+
+  items.sort((a, b) => a.date - b.date);
+
+  if (!items.length) {
+    el.innerHTML = '<div class="upcoming-empty">14일 이내 급수 예정이 없어요</div>';
+    return;
+  }
+
+  el.innerHTML = items.slice(0, 12).map(it => {
+    const d = it.date;
+    const barColor = TYPE_COLOR[it.plant.type_en] || '#74C69D';
+    const month = KO_MONTHS_SHORT[d.getMonth()];
+    const day = d.getDate();
+    const dow = KO_DAYS[d.getDay()];
+    const timeStr = d.toLocaleTimeString('ko-KR', { hour:'2-digit', minute:'2-digit' });
+    const isToday = dateKey(d) === dateKey(now);
+    const isTomorrow = dateKey(d) === dateKey(new Date(now.getTime() + 86400000));
+    let dayLabel = isToday ? '오늘' : isTomorrow ? '내일' : dow;
+
+    return `<div class="upcoming-item">
+      <div class="upcoming-date-col">
+        <div class="u-month">${month}</div>
+        <div class="u-day">${day}</div>
+        <div class="u-dow">${dayLabel}</div>
+      </div>
+      <div class="upcoming-vline" style="background:${barColor}"></div>
+      <div class="upcoming-info">
+        <div class="upcoming-name">${esc(it.plant.name)}</div>
+        <div class="upcoming-sub">${esc(it.plant.type_kr)} · ${timeStr}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function calPrev() {
+  calMonth--;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  calSelectedDate = null;
+  calRender();
+  document.getElementById('cal-day-panel').innerHTML = '<div class="cal-day-empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg><p>날짜를 클릭하면<br>급수 일정을 확인할 수 있어요</p></div>';
+}
+
+function calNext() {
+  calMonth++;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  calSelectedDate = null;
+  calRender();
+  document.getElementById('cal-day-panel').innerHTML = '<div class="cal-day-empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg><p>날짜를 클릭하면<br>급수 일정을 확인할 수 있어요</p></div>';
+}
+
+function calGoToday() {
+  const now = new Date();
+  calYear = now.getFullYear();
+  calMonth = now.getMonth();
+  calSelectedDate = dateKey(now);
+  calRender();
+  const eventMap = buildEventMap();
+  showDayPanel(calSelectedDate, eventMap[calSelectedDate] || [], now);
+}
+
+// ── MODAL / ALERT ─────────────────────────────────────────────────────────────
+function showModal(title, msg, btns) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-msg').textContent = msg;
+  const bc = document.getElementById('modal-btns');
+  bc.innerHTML = '';
+  btns.forEach(b => {
+    const btn = document.createElement('button');
+    btn.className = 'btn ' + b.cls;
+    btn.style.padding = '10px 24px';
+    btn.textContent = b.text;
+    btn.onclick = b.cb;
+    bc.appendChild(btn);
+  });
+  document.getElementById('modal').style.display = 'flex';
+}
+
+function hideModal() { document.getElementById('modal').style.display = 'none'; }
+
+function showAlert(title, msg) {
+  showModal(title, msg, [{ text:'확인', cls:'btn-primary', cb: hideModal }]);
+}
+
+document.getElementById('modal').addEventListener('click', e => { if (e.target === document.getElementById('modal')) hideModal(); });
+
+// ── CLICK SOUND ───────────────────────────────────────────────────────────────
+let _audioCtx = null;
+
+function getAudioCtx() {
+  if (!_audioCtx) {
+    _audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  // 브라우저 정책상 suspended 상태일 수 있음 → resume
+  if (_audioCtx.state === 'suspended') _audioCtx.resume();
+  return _audioCtx;
+}
+
+function playClick() {
+  try {
+    const ctx = getAudioCtx();
+    const now = ctx.currentTime;
+
+    // ── 선명한 마우스 클릭: 임팩트 톤 + 아주 짧은 감쇠 ──
+
+    // 임팩트 펄스 (딱 하고 끊기는 느낌)
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(1200, now);
+    osc.frequency.exponentialRampToValueAtTime(200, now + 0.008);
+
+    const oscGain = ctx.createGain();
+    oscGain.gain.setValueAtTime(0.18, now);
+    oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.01);
+
+    osc.connect(oscGain);
+    oscGain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.01);
+
+    // 살짝 노이즈 레이어 (표면 질감, 아주 짧게)
+    const bufSize = Math.floor(ctx.sampleRate * 0.006);
+    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 2);
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buf;
+
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.06, now);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.006);
+
+    noise.connect(noiseGain);
+    noiseGain.connect(ctx.destination);
+    noise.start(now);
+    noise.stop(now + 0.006);
+
+  } catch(e) {}
+}
+
+// 모든 버튼에 클릭 사운드 부착 (이벤트 위임)
+document.addEventListener('click', e => {
+  const btn = e.target.closest('button, .chip, .type-chip, .color-chip, .cal-cell, .plant-card, .cal-plant-row, .sb-nav button');
+  if (btn) playClick();
+}, true);
+(function init() {
+  const theme = appData.settings?.theme || 'light';
+  applyTheme(theme);
+
+  // Set today's date in add form
+  document.getElementById('a-date').value = new Date().toISOString().slice(0,10);
+
+  // Build chips for detail page (will be rebuilt on openDetail too)
+  buildLeafChips();
+  buildColorChips();
+  buildTypeChips();
+
+  // Restore notifications
+  (appData.plants || []).forEach(p => scheduleNotif(p));
+
+  // Init notif button after short delay (settings page might not be rendered yet)
+  setTimeout(updateNotifBtnUI, 100);
+
+  // Initial render
+  renderList();
+  updateSidebarSummary();
+
+  // Service Worker 등록 (PWA 백그라운드 알림)
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').then(async reg => {
+      console.log('[App] SW 등록:', reg.scope);
+
+      // SW 활성화 대기 후 일정 동기화
+      const sw = reg.active || reg.installing || reg.waiting;
+      const sendSync = () => {
+        if (navigator.serviceWorker.controller) {
+          navigator.serviceWorker.controller.postMessage({ type: 'SYNC_SCHEDULES' });
+        }
+      };
+
+      if (reg.active) {
+        sendSync();
+      } else {
+        reg.addEventListener('updatefound', () => {
+          reg.installing?.addEventListener('statechange', e => {
+            if (e.target.state === 'activated') sendSync();
+          });
+        });
+      }
+
+      // Periodic Background Sync 등록 (지원 브라우저에서 백그라운드 주기 확인)
+      if ('periodicSync' in reg) {
+        try {
+          await reg.periodicSync.register('check-water-schedule', {
+            minInterval: 60 * 60 * 1000 // 1시간마다
+          });
+          console.log('[App] Periodic Sync 등록 완료');
+        } catch(e) {
+          console.warn('[App] Periodic Sync 미지원:', e.message);
+        }
+      }
+
+    }).catch(err => console.warn('[App] SW 등록 실패:', err));
+
+    // SW에서 오는 메시지 수신
+    navigator.serviceWorker.addEventListener('message', e => {
+      if (e.data?.type === 'NAVIGATE') navTo(e.data.page || 'plants');
+    });
+  }
+})();
+</script>
+</body>
+</html>
