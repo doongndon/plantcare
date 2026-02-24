@@ -1,0 +1,27 @@
+{
+  "name": "PlantCare — 스마트 식물 관리",
+  "short_name": "PlantCare",
+  "description": "AI 기반 스마트 식물 관리 앱",
+  "start_url": "./plantcare.html",
+  "display": "standalone",
+  "background_color": "#182A22",
+  "theme_color": "#182A22",
+  "orientation": "portrait",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%23182A22'/><text y='130' x='96' font-size='110' text-anchor='middle'>🌿</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%23182A22'/><text y='360' x='256' font-size='300' text-anchor='middle'>🌿</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["lifestyle", "health"],
+  "screenshots": []
+}
